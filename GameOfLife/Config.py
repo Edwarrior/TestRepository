@@ -3,7 +3,7 @@ from configparser import *
 
 class Config():
     stepping = False
-    tickSpeed = 0
+    tickSpeed_ms = 0
     cellsVertical = 0
     cellsHorizontal = 0
     ui = False
@@ -17,7 +17,7 @@ class Config():
         self.stepping = parser['DEFAULT'].getboolean('stepping')
         print(self.stepping)
 
-        self.tickSpeed = int(parser['DEFAULT']['tickspeed'])
+        self.tickSpeed_ms = int(parser['DEFAULT']['tickspeedms'])
         self.cellsVertical = int(parser['DEFAULT']['cellsvertical'])
         self.cellsHorizontal = int(parser['DEFAULT']['cellshorizontal'])
 
@@ -26,12 +26,11 @@ class Config():
             self.height = int(parser['ui']['height'])
             self.width = int(parser['ui']['width'])
 
-
     def get_stepping(self):
         return self.stepping
     
-    def get_tickSpeed(self):
-        return self.tickSpeed
+    def get_tickSpeed_ms(self):
+        return self.tickSpeed_ms
     
     def get_cellsVertical(self):
         return self.cellsVertical

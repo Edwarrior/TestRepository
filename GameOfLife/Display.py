@@ -10,6 +10,7 @@ class Display():
     displayHeight = 0
     cellWidth = 0
     cellHeight = 0
+    canvas = None
         
     def __init__(self):
         pass
@@ -23,16 +24,17 @@ class Display():
         root = Tk()
         root.title("The Game of Life")
 
-        canvas = Canvas(root, width=self.displayWidth, height=self.displayHeight)
-        canvas.pack()
+        self.canvas = Canvas(root, width=self.displayWidth, height=self.displayHeight)
+        self.canvas.pack()
 
         self.set_cell_height()
         self.set_cell_width()
         self.shrink_cell_to_square()
-
-        self.draw_cells(canvas)
+        
+        self.draw_loop(root)
 
         root.mainloop()
+
 
     def set_cell_height(self):
         self.cellHeight = self.displayHeight // self.get_vertical_cell_count()
@@ -46,19 +48,23 @@ class Display():
         if (self.cellHeight > self.cellWidth):
             self.cellHeight = self.cellWidth
 
-    def draw_cells(self, canvas):
+    def draw_loop(self, root):
+        self.controller.step()
+        self.draw_cells()
+        root.after(self.controller.get_tickSpeed_ms(), self.draw_loop, root)
 
+    def draw_cells(self):
         for i in range(self.get_vertical_cell_count()):
             for j in range(self.get_horizontal_cell_count()):
-                self.draw_cell(canvas, cellHorizontal=j, cellVertical=i)
+                self.draw_cell(cellHorizontal=j, cellVertical=i)
 
-    def draw_cell(self, canvas, cellHorizontal, cellVertical):
+    def draw_cell(self, cellHorizontal, cellVertical):
         width = self.cellWidth
         height = self.cellHeight
         cell = self.controller.get_cell(x=cellHorizontal, y=cellVertical)
         colour = self.cell_to_colour(cell)
 
-        canvas.create_rectangle(width*cellHorizontal,height*cellVertical,width*(cellHorizontal+1),height*(cellVertical+1), fill=colour)
+        self.canvas.create_rectangle(width*cellHorizontal,height*cellVertical,width*(cellHorizontal+1),height*(cellVertical+1), fill=colour)
 
     def cell_to_colour(self, cell):
         colour = "Error"
